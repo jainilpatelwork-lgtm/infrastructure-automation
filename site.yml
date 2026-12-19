@@ -1,0 +1,42 @@
+---
+- name: Configure web servers
+  hosts: web
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Deploy the home page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    - name: Start nginx (containers have no systemd)
+      ansible.builtin.command: nginx
+      args:
+        creates: /run/nginx.pid
+
+- name: Check the sites from the control machine
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Request each page
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ item }}"
+        return_content: true
+      loop: [8081, 8082]
+      register: pages
+      retries: 5
+      delay: 2
+      until: pages is succeeded
+
+    - name: Show the titles
+      ansible.builtin.debug:
+        msg: "{{ item.content | regex_search('Hello from [a-z0-9]+') }}"
+      loop: "{{ pages.results }}"
+      loop_control:
+        label: "{{ item.url }}"
