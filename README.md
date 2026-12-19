@@ -1,4 +1,6 @@
 # Infrastructure Automation
+
+[![CI](https://github.com/jainilpatelwork-lgtm/infrastructure-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/jainilpatelwork-lgtm/infrastructure-automation/actions/workflows/ci.yml)
 Terraform builds two Linux servers, and Ansible configurees them. It runs locally with containers, and the same workflow applies to cloud servers.
 
     Terraform (Docker provider)  ->  network + 2 SSH-enabled servers
