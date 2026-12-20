@@ -41,5 +41,3 @@ Remove everything:
 - The default Docker socket in `main.tf` is for rootless Podman. Change it with `-var docker_host=unix:///var/run/docker.sock` for regular Docker.
 - Containers have no systemd, so the playbook starts nginx directly.
 - State files and keys are not committed.
-
-**[Infrastructure Automation](https://github.com/jainilpatelwork-lgtm/infrastructure-automation)**: Terraform builds two servers and Ansible configures them, with CI validation.
